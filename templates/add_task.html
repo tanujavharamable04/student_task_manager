@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Add Task</h2>
+
+{% if error %}
+  <div class="alert alert-danger mt-3">{{ error }}</div>
+{% endif %}
+
+<form action="/add_task" method="POST">
+  <div class="row mt-4">
+    {% if next_id is defined and next_id is not none %}
+    <div class="col-md-2">
+      <label class="form-label">ID</label>
+      <input
+        type="number"
+        name="id"
+        value="{{ next_id }}"
+        class="form-control"
+        min="1"
+        readonly
+      />
+    </div>
+    {% endif %}
+
+    <div class="{{ 'col-md-4' if (next_id is defined and next_id is not none) else 'col-md-6' }}">
+      <label class="form-label">Task Name</label>
+      <input
+        type="text"
+        name="task_name"
+        class="form-control"
+        required
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Due Date</label>
+      <input
+        type="date"
+        name="due_date"
+        class="form-control"
+        required
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Maximum Marks</label>
+      <input
+        type="number"
+        name="maximum_marks"
+        class="form-control"
+        min="0"
+        step="any"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-md-12">
+      <label class="form-label">Description</label>
+      <textarea
+        name="task_description"
+        class="form-control"
+        rows="4"
+        required
+      ></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary mt-4">Save Task</button>
+</form>
+
+{% endblock %}
